@@ -1,0 +1,121 @@
+{
+  "project_name": "CoHost Engine",
+  "language": "ja",
+  "player_name": "Player",
+  "data_dir": "runtime",
+  "model": "gpt-4o-mini",
+  "max_output_tokens": 180,
+  "history_lines": 14,
+  "max_turns": 12,
+  "pause_seconds": 0.2,
+  "prefetch_next": true,
+  "prefetch_audio": true,
+  "voicevox_url": "http://127.0.0.1:50021",
+  "motion_lab_url": "http://127.0.0.1:8765",
+  "reasoning_effort": null,
+  "characters": {
+    "host_a": {
+      "name": "Host A",
+      "persona": "personas/host_a/ja.md"
+    },
+    "host_b": {
+      "name": "Host B",
+      "persona": "personas/host_b/ja.md"
+    }
+  },
+  "voices": {
+    "host_a": {
+      "speaker": 3,
+      "speedScale": 1.1,
+      "pitchScale": 0.0,
+      "intonationScale": 1.1,
+      "volumeScale": 1.0
+    },
+    "host_b": {
+      "speaker": 2,
+      "speedScale": 1.1,
+      "pitchScale": 0.0,
+      "intonationScale": 1.1,
+      "volumeScale": 1.0
+    }
+  },
+  "speaker_models": {
+    "enabled": true,
+    "host_a": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "max_tokens": 180
+    },
+    "host_b": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "max_tokens": 180
+    }
+  },
+  "vision": {
+    "enabled": false,
+    "window_title": "",
+    "game": "Game",
+    "interval_seconds": 10.0,
+    "model": "gpt-4o-mini",
+    "max_calls_per_session": 0,
+    "max_concurrency": 1
+  },
+  "microphone": {
+    "enabled": false,
+    "hotkey": "F8",
+    "input_device": "default",
+    "input_hostapi": "Windows WASAPI",
+    "asr_model": "medium",
+    "asr_python": ".venv-asr/Scripts/python.exe",
+    "asr_device": "auto",
+    "asr_cpu_fallback": true,
+    "language": "ja",
+    "save_audio": false
+  },
+  "subtitles": {
+    "enabled": true,
+    "live_enabled": true,
+    "save_srt": true,
+    "port": 8780,
+    "x": 80,
+    "y": 850,
+    "width": 1220,
+    "font_size": 44,
+    "colors": {
+      "host_a": "#b7f552",
+      "host_b": "#7edbff",
+      "host": "#ffe05b"
+    }
+  },
+  "youtube_chat": {
+    "enabled": false,
+    "video_id": ""
+  },
+  "web_search": {
+    "enabled": true,
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "low",
+    "timeout_seconds": 60,
+    "max_tool_calls": 3,
+    "max_requests_per_session": 20
+  },
+  "overlay": {
+    "port": 8789,
+    "chroma_key": null,
+    "host_a": {
+      "image": "assets/host_a.png",
+      "x": 1520,
+      "y": 740,
+      "width": 170,
+      "height": 300
+    },
+    "host_b": {
+      "image": "assets/host_b.png",
+      "x": 1710,
+      "y": 740,
+      "width": 170,
+      "height": 300
+    }
+  }
+}

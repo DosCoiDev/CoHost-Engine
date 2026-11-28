@@ -1,0 +1,20 @@
+<!doctype html><html><meta charset="utf-8"><title>CoHost Engine</title>
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:system-ui,sans-serif}
+.avatar{position:absolute;box-sizing:border-box;border:3px solid transparent;border-radius:12px}
+.avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.avatar.speaking{border-color:#b7f552;filter:drop-shadow(0 0 7px #b7f552)}
+.name{position:absolute;bottom:4px;left:0;right:0;color:white;text-align:center;font-weight:bold;text-shadow:1px 2px 4px black;background:#0009}
+</style><main id="avatars"></main><script>
+const root=document.getElementById('avatars');const nodes=new Map();
+async function poll(){try{
+ const r=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(700)});if(!r.ok)throw Error();const s=await r.json();
+ document.title=s.title;
+ document.body.style.background=/^#[0-9a-f]{6}$/i.test(s.chroma_key||'')?s.chroma_key:'transparent';
+ for(const h of s.hosts){let node=nodes.get(h.id);if(!node){node=document.createElement('section');node.className='avatar';const img=document.createElement('img');img.alt='';img.src=h.image;img.onerror=()=>{img.style.visibility='hidden';};node.append(img);const label=document.createElement('div');label.className='name';node.append(label);nodes.set(h.id,node);root.append(node);}
+  for(const prop of ['x','y','width','height'])node.style[({x:'left',y:'top'})[prop]||prop]=h[prop]+'px';
+  node.classList.toggle('speaking',h.speaking);node.querySelector('.name').textContent=h.name;
+ }
+}catch{for(const node of nodes.values())node.classList.remove('speaking');}setTimeout(poll,100);}
+poll();
+</script></html>

@@ -1,0 +1,15 @@
+[project]
+name = "cohost-engine-preview"
+version = "0.1.0.dev0"
+description = "Two AI co-hosts. One human player. No scripts."
+requires-python = ">=3.14,<3.15"
+license = "MIT"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+py-modules = ["main", "public_settings", "director", "conversation_policy", "model_providers", "intervention", "microphone", "microphone_integration", "local_asr", "asr_worker", "windows_audio", "vision", "window_capture", "capture_worker", "session_memory", "subtitles", "state_events", "avatar_link", "speech_gestures", "youtube_chat", "youtube_transport", "web_search", "search_context"]
+
+# Run from a repository checkout. Wheel packaging is not validated in this preview.

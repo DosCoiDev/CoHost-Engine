@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,initial-scale=1">
+<title>CoHost Engine・字幕</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:transparent; }
+  #caption { position:absolute; left:80px; top:850px; width:1220px; display:none;
+    font-family:"BIZ UDPGothic","Yu Gothic","Meiryo",sans-serif;
+    font-weight:900; font-size:44px; line-height:1.3; white-space:pre;
+    -webkit-text-stroke:7px #080b12; paint-order:stroke fill;
+    text-shadow:0 4px 5px #000, 2px 2px 2px #000; }
+</style>
+<div id="caption" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const caption=document.getElementById('caption');
+const ctx=document.createElement('canvas').getContext('2d');
+const colors={host_a:'#b7f552',host_b:'#7edbff',host:'#ffe05b'};
+let lastSuccess=0, cachedKey='', cachedPages=[];
+function wrapTwoLinePages(text,label,width,size) {
+  ctx.font=`900 ${size}px "BIZ UDPGothic","Yu Gothic","Meiryo",sans-serif`;
+  const pages=[]; let lines=[],line=label+'：';
+  // Literal text only: HTML from recognition or dialogue is never evaluated.
+  for(const char of Array.from(text.replace(/[\r\n]+/g,' '))) {
+    if(ctx.measureText(line+char).width>width-16 && line.length>0) {
+      lines.push(line); line='';
+      if(lines.length===2) { pages.push(lines.join('\n')); lines=[]; line=label+'：'; }
+    }
+    line+=char;
+  }
+  if(line) lines.push(line);
+  if(lines.length) pages.push(lines.join('\n'));
+  return pages;
+}
+function render(state) {
+  const item=state.caption, layout=state.layout;
+  if(!item) { caption.style.display='none'; return; }
+  caption.style.left=layout.x+'px'; caption.style.top=layout.y+'px';
+  caption.style.width=layout.width+'px'; caption.style.fontSize=layout.font_size+'px';
+  caption.style.color=(state.colors||colors)[item.speaker]||'#ffffff';
+  const label=state.labels[item.speaker]||item.speaker;
+  const key=JSON.stringify([item.utterance_id,item.text,label,layout.width,layout.font_size]);
+  if(key!==cachedKey) { cachedKey=key; cachedPages=wrapTwoLinePages(item.text,label,layout.width,layout.font_size); }
+  const duration=item.expected_seconds||5;
+  const age=state.age_seconds||0;
+  const index=Math.min(cachedPages.length-1,Math.floor(Math.max(0,age)/duration*cachedPages.length));
+  caption.textContent=cachedPages[Math.max(0,index)]||'';
+  caption.style.display='block';
+}
+async function poll() {
+  try {
+    const result=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(700)});
+    if(!result.ok) throw new Error('caption offline');
+    render(await result.json()); lastSuccess=performance.now();
+  } catch(error) { caption.style.display='none'; }
+  setTimeout(poll,100); // Single in-flight request, no accumulated polling queue.
+}
+setInterval(()=>{if(performance.now()-lastSuccess>900)caption.style.display='none';},150);
+document.fonts.ready.then(poll);
+</script>
+</html>

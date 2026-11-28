@@ -1,0 +1,26 @@
+[
+  {
+    "file": "tests/test_runtime.py",
+    "type": "api_key",
+    "line_sha256": "8afd32c570e6661a0bfcddc3b13dd1a75a015c80e040fa559a214b1c27c07f1d",
+    "reason": "Reviewed synthetic input in redaction, URL-userinfo rejection or PII filtering regression; no real credential/address. Independent detector found no secret."
+  },
+  {
+    "file": "tests/test_runtime.py",
+    "type": "api_key",
+    "line_sha256": "d68a8e5cbedfdd0b422e91edd9a8f88bedad63e3acf2206cbe864a194a2e1741",
+    "reason": "Reviewed synthetic input in redaction, URL-userinfo rejection or PII filtering regression; no real credential/address. Independent detector found no secret."
+  },
+  {
+    "file": "tests/test_youtube_chat.py",
+    "type": "email_address",
+    "line_sha256": "6c5bbcbf877aa3d31f9301eb96a6c0a92d8ce2f2147268803620d254b8f1bfcf",
+    "reason": "Reviewed synthetic input in redaction, URL-userinfo rejection or PII filtering regression; no real credential/address. Independent detector found no secret."
+  },
+  {
+    "file": "tests/test_youtube_chat.py",
+    "type": "email_address",
+    "line_sha256": "dae8d478f0ebb8c712d43a1e6661355cb43b8d4771dbd7091a5a727c1edcda71",
+    "reason": "Reviewed synthetic input in redaction, URL-userinfo rejection or PII filtering regression; no real credential/address. Independent detector found no secret."
+  }
+]
